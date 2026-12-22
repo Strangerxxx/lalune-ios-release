@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Stable version tag in Endlad2/LaLune, e.g. 1.1.7
+        description: Version tag in Endlad2/LaLune, e.g. v1.1.7
         required: true
         type: string
       run_id:
@@ -41,8 +41,8 @@ jobs:
 
       - name: Check inputs
         run: |
-          if [[ ! "$TAG" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
-            echo "Input tag '$TAG' is not <major>[.<minor>[.<patch>]]" >&2
+          if [[ ! "$TAG" =~ ^v[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            echo "Input tag '$TAG' is not v<major>[.<minor>[.<patch>]]" >&2
             exit 1
           fi
           if [[ ! "$RUN_ID" =~ ^[0-9]+$ ]]; then
@@ -63,7 +63,7 @@ jobs:
           unzip -q build/unsigned/LaLune.ipa -d build
 
       - name: Check build
-        run: scripts/check_build.sh "$APP_PATH" "$TAG"
+        run: scripts/check_build.sh "$APP_PATH" "${TAG#v}"
 
       - name: Import distribution certificate
         env:
