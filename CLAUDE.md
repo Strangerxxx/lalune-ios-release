@@ -18,8 +18,18 @@ when the user explicitly says another agent is causing specific errors in parall
 ## Project structure
 
 ```
-CLAUDE.md            # instructions for Claude Code agents
-README.md            # project front page
+.github/workflows/
+  release.yml            # signs an Endlad2/LaLune tag build and uploads it to TestFlight
+scripts/
+  verify_run.sh          # checks that the build-apple.yml run built the tag it claims
+  check_build.sh         # checks bundle IDs and versions of the unsigned build
+  app_store_connect.py   # App Store Connect API requests with an ES256 token
+  fetch_profile.py       # downloads a provisioning profile by name from the App Store Connect API
+  entitlements.py        # writes each bundle's signing entitlements after checking the profile allows them
+  sign.sh                # signs the frameworks, the tunnel extension and the app with codesign
+  verify_signature.py    # verifies the signature and the signed entitlements of the app and the tunnel
+CLAUDE.md                # instructions for Claude Code agents
+README.md                # project front page
 ```
 
 ## Code conventions
