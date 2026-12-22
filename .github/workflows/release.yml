@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       run_id:
-        description: ID of the build-apple.yml run that built the tag
+        description: ID of the build.yml run that built the tag
         required: true
         type: string
 

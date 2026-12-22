@@ -21,7 +21,7 @@ when the user explicitly says another agent is causing specific errors in parall
 .github/workflows/
   release.yml            # signs an Endlad2/LaLune tag build and uploads it to TestFlight
 scripts/
-  verify_run.sh          # checks that the build-apple.yml run built the tag it claims
+  verify_run.sh          # checks that the build.yml run built the tag it claims
   check_build.sh         # checks bundle IDs and versions of the unsigned build
   app_store_connect.py   # App Store Connect API requests with an ES256 token
   fetch_profile.py       # downloads a provisioning profile by name from the App Store Connect API

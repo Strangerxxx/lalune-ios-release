@@ -30,7 +30,7 @@ expect() {
   fi
 }
 expect repository "$run_repo" "$repo"
-expect "workflow file" "$workflow" .github/workflows/build-apple.yml
+expect "workflow file" "$workflow" .github/workflows/build.yml
 expect event "$event" push
 expect "triggering ref" "$head_branch" "$tag"
 expect "head commit" "$head_sha" "$tag_commit"
@@ -38,4 +38,4 @@ if [[ $mismatch -ne 0 ]]; then
   exit 1
 fi
 
-echo "Run $run_id built tag $tag with .github/workflows/build-apple.yml"
+echo "Run $run_id built tag $tag with .github/workflows/build.yml"
