@@ -31,11 +31,11 @@ def main():
             problems.append(f"{bundle}: signed {NETWORK_EXTENSION} does not contain packet-tunnel-provider")
     if "group.dev.lalune" not in app_entitlements.get(APP_GROUP, []):
         problems.append(f"{app}: signed {APP_GROUP} does not contain group.dev.lalune")
-    if APP_GROUP in tunnel_entitlements:
-        problems.append(f"{tunnel}: signed entitlements contain {APP_GROUP} = {tunnel_entitlements[APP_GROUP]!r}")
+    if "group.dev.lalune" not in tunnel_entitlements.get(APP_GROUP, []):
+        problems.append(f"{tunnel}: signed {APP_GROUP} does not contain group.dev.lalune")
     if problems:
         sys.exit("\n".join(problems))
-    print("Signed entitlements: the app has the network extension and the app group, the tunnel only the network extension")
+    print("Signed entitlements: the app and the tunnel have the network extension and the app group")
 
 
 if __name__ == "__main__":

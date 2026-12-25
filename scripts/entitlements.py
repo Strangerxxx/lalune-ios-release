@@ -7,7 +7,7 @@ APP_GROUP = "com.apple.security.application-groups"
 
 BUNDLE_ENTITLEMENTS = {
     "dev.lalune.lalune": {APP_GROUP: ["group.dev.lalune"]},
-    "dev.lalune.lalune.tunnel": {},
+    "dev.lalune.lalune.tunnel": {APP_GROUP: ["group.dev.lalune"]},
 }
 
 
