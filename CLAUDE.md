@@ -26,10 +26,10 @@ scripts/
   check_build.sh         # checks bundle IDs and versions of the unsigned build
   app_store_connect.py   # App Store Connect API requests with an ES256 token
   fetch_profile.py       # downloads a provisioning profile by name from the App Store Connect API
-  entitlements.py        # writes each bundle's signing entitlements after checking the profile allows them
+  entitlements.py        # writes signing entitlements after checking the profile allows them
   sign.sh                # signs the frameworks, the tunnel extension and the app with codesign
-  verify_signature.py    # verifies the signature and the signed entitlements of the app and the tunnel
-  release_notes.sh       # checks that the tag's release is published and not a pre-release, saves its description
+  verify_signature.py    # verifies the signature and the signed entitlements
+  release_notes.sh       # checks that the tag's release is published and saves its description
   find_run.sh            # prints the build number: the run number of the build.yml run that built the tag
   promote.py             # sets What to Test, adds the build to Public and submits it for Beta App Review
 CLAUDE.md                # instructions for Claude Code agents

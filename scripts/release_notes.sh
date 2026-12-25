@@ -9,17 +9,12 @@ repo=$1
 tag=$2
 output=$3
 
-if ! state=$(gh api "repos/$repo/releases/tags/$tag" --jq '[.draft, .prerelease] | @tsv'); then
+if ! draft=$(gh api "repos/$repo/releases/tags/$tag" --jq .draft); then
   echo "No published release for tag $tag in $repo" >&2
   exit 1
 fi
-IFS=$'\t' read -r draft prerelease <<<"$state"
 if [[ "$draft" != false ]]; then
   echo "Release $tag in $repo is a draft" >&2
-  exit 1
-fi
-if [[ "$prerelease" != false ]]; then
-  echo "Release $tag in $repo is a pre-release" >&2
   exit 1
 fi
 

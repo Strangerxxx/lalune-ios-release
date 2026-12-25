@@ -49,7 +49,6 @@ def make_token():
         ["/usr/bin/openssl", "dgst", "-sha256", "-sign", key_path],
         input=signing_input.encode(),
         stdout=subprocess.PIPE,
-        check=False,
     )
     if signature.returncode != 0:
         sys.exit(f"openssl could not sign the API token with {key_path}")

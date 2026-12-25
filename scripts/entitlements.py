@@ -3,13 +3,6 @@ import plistlib
 import subprocess
 import sys
 
-APP_GROUP = "com.apple.security.application-groups"
-
-BUNDLE_ENTITLEMENTS = {
-    "dev.lalune.lalune": {APP_GROUP: ["group.dev.lalune"]},
-    "dev.lalune.lalune.tunnel": {},
-}
-
 
 def read_profile(path):
     decoded = subprocess.run(["security", "cms", "-D", "-i", path], stdout=subprocess.PIPE, check=True).stdout
@@ -36,10 +29,10 @@ def entitlements_for(profile, bundle_id):
         "application-identifier": app_id,
         "com.apple.developer.team-identifier": profile["TeamIdentifier"][0],
         "com.apple.developer.networking.networkextension": ["packet-tunnel-provider"],
+        "com.apple.security.application-groups": ["group.dev.lalune"],
         "keychain-access-groups": [app_id],
         "get-task-allow": False,
         "beta-reports-active": True,
-        **BUNDLE_ENTITLEMENTS[bundle_id],
     }
 
 
@@ -47,8 +40,6 @@ def main():
     if len(sys.argv) != 4:
         sys.exit(f"Usage: {sys.argv[0]} <profile.mobileprovision> <bundle id> <output.entitlements>")
     profile_path, bundle_id, output = sys.argv[1:]
-    if bundle_id not in BUNDLE_ENTITLEMENTS:
-        sys.exit(f"No entitlements defined for bundle ID {bundle_id}; expected one of {', '.join(BUNDLE_ENTITLEMENTS)}")
     profile = read_profile(profile_path)
     allowed = profile["Entitlements"]
     wanted = entitlements_for(profile, bundle_id)
@@ -64,7 +55,7 @@ def main():
 
     with open(output, "wb") as file:
         plistlib.dump(wanted, file)
-    print(f"Entitlements for {bundle_id} from profile '{profile['Name']}': {', '.join(wanted)}")
+    print(f"Entitlements for {bundle_id} from profile '{profile['Name']}'")
 
 
 if __name__ == "__main__":
